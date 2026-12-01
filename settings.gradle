@@ -1,14 +1,6 @@
-pluginManagement {
-    repositories {
-        maven { url = 'https://maven.fabricmc.net/' }
-        maven { url = 'https://maven.architectury.dev/' }
-        maven { url = 'https://files.minecraftforge.net/maven/' }
-        gradlePluginPortal()
-    }
-}
-
-rootProject.name = 'nexuscore'
-
-include 'common'
-include 'fabric'
-include 'neoforge'
+rootProject.name = 'nexuscore-multiversion'
+includeBuild('versions/1.20.1') { name = 'nexuscore-1.20.1' }
+includeBuild('versions/1.21.1') { name = 'nexuscore-1.21.1' }
+includeBuild('versions/26.1.2') { name = 'nexuscore-26.1.2' }
+includeBuild('versions/26.2') { name = 'nexuscore-26.2' }
+includeBuild('versions/26.3') { name = 'nexuscore-26.3' }

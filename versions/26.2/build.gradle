@@ -1,0 +1,66 @@
+plugins {
+    id 'dev.architectury.loom-no-remap' version '1.17-SNAPSHOT' apply false
+    id 'architectury-plugin' version '3.5-SNAPSHOT'
+    id 'com.gradleup.shadow' version '9.4.3' apply false
+}
+
+architectury {
+    minecraft = project.minecraft_version
+}
+
+allprojects {
+    group = rootProject.maven_group
+    version = rootProject.mod_version
+}
+
+subprojects {
+    apply plugin: 'dev.architectury.loom-no-remap'
+    apply plugin: 'architectury-plugin'
+    apply plugin: 'maven-publish'
+
+    base {
+        archivesName = "$rootProject.archives_name-$rootProject.minecraft_version-$project.name"
+    }
+
+    repositories {
+        mavenLocal()
+        mavenCentral()
+        maven { url = 'https://maven.blamejared.com' }
+        maven { url = 'https://repo.sleeping.town' }
+        maven { url = 'https://maven.shedaniel.me' }
+        maven { url = 'https://maven.architectury.dev' }
+        maven { url = 'https://cursemaven.com' }
+    }
+
+    dependencies {
+        minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
+    }
+
+    java {
+        withSourcesJar()
+
+        toolchain.languageVersion = JavaLanguageVersion.of(rootProject.java_version.toInteger())
+        sourceCompatibility = JavaVersion.toVersion(rootProject.java_version)
+        targetCompatibility = JavaVersion.toVersion(rootProject.java_version)
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        it.options.release = rootProject.java_version.toInteger()
+    }
+
+    publishing {
+        publications {
+            mavenJava(MavenPublication) {
+                artifactId = base.archivesName.get()
+                from components.java
+            }
+        }
+
+        repositories {
+        }
+    }
+}
+
+['build', 'assemble', 'clean', 'check', 'publishToMavenLocal'].each { action ->
+    tasks.maybeCreate(action).dependsOn(subprojects.collect { it.tasks.matching { t -> t.name == action } })
+}

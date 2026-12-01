@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "package": "io.github.rollylindenshnizzer.nexuscore.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "minVersion": "0.8",
+  "client": [
+    "client.EntityRendererMixin",
+    "client.GameRendererMixin",
+    "client.GuiGraphicsMixin",
+    "client.WorldCreationUiStateMixin",
+    "client.FontMixin",
+    "hunger.NexusLocalPlayerMixin",
+    "hunger.NexusMobEffectInstanceClientMixin"
+  ],
+  "mixins": [
+    "damage.NexusPeriodicBurnMixin",
+    "worldgen.TheEndBiomeSourceMixin",
+    "worldgen.ChunkGeneratorMixin",
+    "worldgen.NoiseBasedChunkGeneratorMixin",
+    "worldgen.RandomStateMixin",
+    "recipes.RecipeManagerMixin",
+    "recipes.SmithingTransformAccessor",
+    "recipes.SmithingTrimAccessor",
+    "hunger.NexusPlayerMixin",
+    "hunger.NexusFoodDataMixin",
+    "hunger.NexusLivingEntityMixin",
+    "hunger.NexusMinecraftServerMixin",
+    "hunger.NexusItemFoodMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

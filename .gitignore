@@ -1,10 +1,6 @@
-/.gradle/
-/.idea/
-/build/
-/common/build/
-/fabric/.gradle/
-/fabric/build/
-/fabric/run/
-/neoforge/.gradle/
-/neoforge/build/
-/neoforge/run/
+**/.gradle/
+**/.idea/
+**/build/
+**/run/
+**/.architectury-transformer/
+*.iml
